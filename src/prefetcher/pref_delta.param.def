@@ -1,0 +1,12 @@
+/* -*- Mode: c -*- */
+/* DEF_PARAM(Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(debug_pref_delta                , DEBUG_PREF_DELTA              , Flag   , Flag      , FALSE       ,      )
+// number of entries in the per-PC table (MUST be a power of two)
+DEF_PARAM(pref_delta_table_n              , PREF_DELTA_TABLE_N            , uns    , uns       , 1024        ,      )
+// max prefetches issued per training access (when confidence is saturated)
+DEF_PARAM(pref_delta_degree               , PREF_DELTA_DEGREE             , uns    , uns       , 4           ,      )
+// max number of predicted steps allowed ahead of the demand stream
+DEF_PARAM(pref_delta_distance             , PREF_DELTA_DISTANCE           , uns    , uns       , 16          ,      )
+// confidence (0..3) required before any prefetch is issued
+DEF_PARAM(pref_delta_conf_min             , PREF_DELTA_CONF_MIN           , uns    , uns       , 1           ,      )
