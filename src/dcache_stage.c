@@ -56,10 +56,6 @@
 #include "statistics.h"
 #include "thread.h"
 
-/**added**/
-void pcmiss_log(int level, Addr pc, Addr addr);   /* ADDED: Lab4 miss logger, defined in memory.c */
-/**end of added**/
-
 /**************************************************************************************/
 /* Macros */
 
@@ -701,7 +697,6 @@ static inline void dcache_cacheline_miss(Op* op, Addr line_addr) {
         STAT_EVENT(op->proc_id, DCACHE_MISS);
         STAT_EVENT(op->proc_id, DCACHE_MISS_ONPATH);
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD_ONPATH);
-        pcmiss_log(0, op->inst->addr, line_addr);   /* ADDED */
         op->oracle_info.dcmiss = TRUE;
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD);
       } else {

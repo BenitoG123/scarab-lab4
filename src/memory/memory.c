@@ -68,27 +68,6 @@
 
 #include "ramulator.h"
 
-
-/**I added this code**/
-#include <stdio.h>
-#include "thread.h"
-
-void pcmiss_log(int level, Addr pc, Addr addr);   /* ADDED: Lab4 miss logger, defined in memory.c */
-void pcmiss_close(void);                          /* ADDED */
-static FILE* pcmiss_fp[2];  /* 0 = dcache, 1 = mlc */
-void pcmiss_log(int level, Addr pc, Addr addr) {
-  if (!pcmiss_fp[level]) {
-    pcmiss_fp[level] = fopen(level ? "mlc_miss_pc.log" : "dcache_miss_pc.log", "w");
-    setvbuf(pcmiss_fp[level], NULL, _IOFBF, 1 << 20);
-  }
-  fprintf(pcmiss_fp[level], "%llx %llx\n", (unsigned long long)pc, (unsigned long long)addr);
-}
-void pcmiss_close(void) {
-  for (int i = 0; i < 2; i++) if (pcmiss_fp[i]) fclose(pcmiss_fp[i]);
-}
-
-
-/**end of added code**/
 /**************************************************************************************/
 /* Macros */
 
@@ -1324,8 +1303,6 @@ static Flag mem_process_mlc_miss_access(Mem_Req* req, Addr* line_addr, MLC_Data*
 
   if (!req->mlc_miss) {  // have we marked this as MLC miss already (and thus
                          // collected the statistics)?
-    if (req->type == MRT_DFETCH && !req->off_path)   /* ADDED */
-      pcmiss_log(1, req->loadPC, req->addr);         /* ADDED */
     if (req->type == MRT_DPRF || req->type == MRT_IPRF || req->demand_match_prefetch) {
       STAT_EVENT(req->proc_id, MLC_PREF_REQ_MISS);
       STAT_EVENT(req->proc_id, CORE_MLC_PREF_REQ_MISS);
@@ -3735,7 +3712,6 @@ void stats_per_core_collect(uns8 proc_id) {
 /**************************************************************************************/
 /* mem_done */
 void finalize_memory() {
-  pcmiss_close();   /* ADDED */
   perf_pred_done();
 }
 
